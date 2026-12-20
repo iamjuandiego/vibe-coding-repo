@@ -2,10 +2,83 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Fraunces, Outfit and IBM Plex Mono are used under the SIL Open Font License. */
+@font-face {
+  font-family: "Fraunces";
+  src: url("/fonts/fraunces-600.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Fraunces";
+  src: url("/fonts/fraunces-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Outfit";
+  src: url("/fonts/outfit-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Outfit";
+  src: url("/fonts/outfit-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Outfit";
+  src: url("/fonts/outfit-600.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("/fonts/plex-mono-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
+  --paper: 246 241 232;
+  --elevated: 255 252 247;
+  --ink: 28 25 21;
+  --muted: 74 66 57;
+  --line: 214 201 182;
+  --accent: 194 98 32;
+  --accent-text: 122 52 8;
+  --accent-ink: 42 22 8;
+  --forest: 36 74 56;
+  --earth: 122 90 58;
+  --shadow: 48 32 16;
+  color-scheme: light;
+}
+
+.dark {
+  --paper: 18 17 15;
+  --elevated: 32 29 26;
+  --ink: 244 238 230;
+  --muted: 196 186 174;
+  --line: 68 61 54;
+  --accent: 232 154 86;
+  --accent-text: 244 186 128;
+  --accent-ink: 32 18 8;
+  --forest: 168 196 174;
+  --earth: 214 180 140;
+  --shadow: 0 0 0;
   color-scheme: dark;
-  font-family: Inter, "SF Pro Display", "SF Pro Text", system-ui, -apple-system, sans-serif;
-  background-color: #07090f;
 }
 
 html,
@@ -22,41 +95,59 @@ html {
 body {
   margin: 0;
   overflow-x: clip;
-  background-color: #07090f;
+  background-color: rgb(var(--paper));
+  color: rgb(var(--ink));
+  font-family: Outfit, "Avenir Next", "Segoe UI", sans-serif;
+  text-rendering: optimizeLegibility;
   background-image:
-    radial-gradient(circle at 15% -5%, rgba(245, 158, 11, 0.09), transparent 42%),
-    radial-gradient(circle at 85% 110%, rgba(30, 58, 95, 0.22), transparent 45%);
-  color: #e8edf5;
+    radial-gradient(ellipse 42% 32% at 100% -8%, rgb(var(--accent) / 0.16), transparent 60%),
+    radial-gradient(ellipse 36% 28% at -8% 12%, rgb(var(--forest) / 0.1), transparent 62%);
+}
+
+.dark body {
+  background-image:
+    radial-gradient(ellipse 46% 34% at 100% -10%, rgb(var(--accent) / 0.12), transparent 58%),
+    radial-gradient(ellipse 34% 30% at -6% 8%, rgb(var(--forest) / 0.08), transparent 60%);
 }
 
 * {
   box-sizing: border-box;
 }
 
-.glass {
-  @apply bg-white/5 backdrop-blur-xl border border-white/10 shadow-glow;
+:focus-visible {
+  outline: 2px solid rgb(var(--accent-text));
+  outline-offset: 3px;
 }
 
-.section-anchor {
-  scroll-margin-top: 6rem;
+::selection {
+  background: rgb(var(--accent) / 0.28);
 }
 
-@keyframes tech-ticker {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-.tech-ticker-track {
-  will-change: transform;
-  animation: tech-ticker 28s linear infinite;
+[id] {
+  scroll-margin-top: 5.75rem;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .tech-ticker-track {
-    animation: none;
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .photo-zoom {
+    transition: transform 0.6s ease;
+  }
+
+  .group:hover .photo-zoom {
+    transform: scale(1.035);
   }
 }

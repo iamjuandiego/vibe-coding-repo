@@ -1,28 +1,31 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
   content: ["./index.html", "./src/**/*.{ts,tsx}"],
+  darkMode: "class",
   theme: {
     extend: {
       colors: {
-        obsidian: "#07090f",
-        panel: "#0e121b",
-        accent: "#f59e0b",
-        accentSoft: "#fbbf24",
-        spaceBlue: "#1e3a5f",
-        missionRed: "#c2410c"
+        paper: "rgb(var(--paper) / <alpha-value>)",
+        elevated: "rgb(var(--elevated) / <alpha-value>)",
+        ink: "rgb(var(--ink) / <alpha-value>)",
+        muted: "rgb(var(--muted) / <alpha-value>)",
+        line: "rgb(var(--line) / <alpha-value>)",
+        accent: "rgb(var(--accent) / <alpha-value>)",
+        accentText: "rgb(var(--accent-text) / <alpha-value>)",
+        accentInk: "rgb(var(--accent-ink) / <alpha-value>)",
+        forest: "rgb(var(--forest) / <alpha-value>)",
+        earth: "rgb(var(--earth) / <alpha-value>)"
+      },
+      fontFamily: {
+        sans: ["Outfit", "Avenir Next", "Segoe UI", "sans-serif"],
+        display: ["Fraunces", "Iowan Old Style", "Palatino", "Georgia", "serif"],
+        mono: ["IBM Plex Mono", "ui-monospace", "monospace"]
       },
       boxShadow: {
-        glow: "0 12px 50px rgba(245, 158, 11, 0.15)",
-        "glow-soft": "0 8px 30px rgba(245, 158, 11, 0.08)"
+        lift: "0 18px 40px rgb(var(--shadow) / 0.14)"
       },
-      backgroundImage: {
-        "premium-gradient":
-          "radial-gradient(circle at top left, rgba(245,158,11,0.12), transparent 45%), radial-gradient(circle at bottom right, rgba(30,58,95,0.25), transparent 40%)",
-        "space-grid":
-          "linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px)"
-      },
-      backgroundSize: {
-        "space-grid": "40px 40px"
+      maxWidth: {
+        page: "74rem"
       }
     }
   },
