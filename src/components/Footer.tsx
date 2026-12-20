@@ -4,7 +4,11 @@ import { useLocale } from "../context/LocaleContext";
 import { isMarker } from "../lib/edit";
 import { Marker } from "./ui";
 
-export function Footer(): JSX.Element {
+interface FooterProps {
+  withHomeLink?: boolean;
+}
+
+export function Footer({ withHomeLink = false }: FooterProps): JSX.Element {
   const { t } = useLocale();
   const year = new Date().getFullYear();
 
@@ -36,6 +40,11 @@ export function Footer(): JSX.Element {
             </a>
           )}
           <div className="mt-3 flex gap-4">
+            {withHomeLink ? (
+              <Link className="underline decoration-line underline-offset-4" to="/">
+                {t.notFound.cta}
+              </Link>
+            ) : null}
             <Link className="underline decoration-line underline-offset-4" to="/privacidad">
               {t.footer.privacy}
             </Link>
@@ -51,3 +60,5 @@ export function Footer(): JSX.Element {
     </footer>
   );
 }
+
+export default Footer;
