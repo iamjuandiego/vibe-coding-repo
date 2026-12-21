@@ -1,33 +1,35 @@
-const techTicker = ["Java", "Spring Boot", "Kafka", "Cassandra", "Kubernetes", "OpenShift", "Azure DevOps", "ServiceNow", "Prometheus", "Grafana", "Checkmarx", "Dependency Management", "Monitoring", "Incident Handling", "On-call Team"];
+import { useLocale } from "../context/LocaleContext";
+import { ButtonLink } from "./ui";
+import { PhotoFrame } from "./PhotoFrame";
 
 export default function HeroSection(): JSX.Element {
+  const { t } = useLocale();
+
   return (
-    <section className="section-anchor relative overflow-hidden px-4 pb-16 pt-28 sm:px-6 sm:pb-20 sm:pt-36" id="top">
-      <div className="mx-auto max-w-6xl">
-        <p className="mb-4 text-[0.65rem] uppercase tracking-[0.14em] text-accent sm:text-xs sm:tracking-[0.22em]">
-          +5 years in software engineering
-        </p>
-        <h1 className="max-w-4xl text-4xl font-semibold tracking-tight text-white sm:text-5xl md:text-7xl">
-          iamjuandiego
-          <span className="mt-3 block text-xl font-medium text-white/70 sm:mt-4 sm:text-2xl md:text-4xl">
-            Senior Backend Engineer 
-          </span>
-        </h1>
-        <p className="mt-6 max-w-3xl text-base leading-relaxed text-white/75 sm:mt-8 sm:text-lg">
-          I build and maintain backend systems for real banking workloads. My work focuses on event-driven
-          architecture, service reliability, and practical observability under production constraints.
-        </p>
-        <div className="glass mt-10 overflow-hidden rounded-2xl p-4">
-          <div className="tech-ticker-track flex w-max gap-3">
-            {[...techTicker, ...techTicker].map((item, idx) => (
-              <span
-                key={`${item}-${idx}`}
-                className="whitespace-nowrap rounded-full border border-white/15 bg-black/30 px-4 py-2 text-sm text-white/80"
-              >
-                {item}
-              </span>
-            ))}
+    <section className="relative overflow-hidden px-4 pb-16 pt-32 sm:px-6 sm:pb-20 sm:pt-36" id="top">
+      <div className="mx-auto grid max-w-page items-center gap-10 lg:grid-cols-[1.12fr_.88fr]">
+        <div className="relative z-10 min-w-0">
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accentText">{t.hero.eyebrow}</p>
+          <h1 className="mt-5 max-w-4xl font-display text-[clamp(2.7rem,7vw,5.8rem)] font-semibold leading-[0.98] tracking-tight text-balance">
+            Juan Diego
+            <span className="mt-3 block text-[0.48em] tracking-normal text-muted">· Tech &amp; Caravana</span>
+          </h1>
+          <p className="mt-6 max-w-3xl font-display text-[clamp(1.55rem,4vw,3.15rem)] font-semibold leading-[1.08] text-balance">
+            {t.hero.title}
+          </p>
+          <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">{t.hero.subtitle}</p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <ButtonLink to="/servicios">{t.hero.ctaWeb}</ButtonLink>
+            <ButtonLink to="/contacto?tipo=colaboracion" variant="secondary">{t.hero.ctaCollab}</ButtonLink>
+            <ButtonLink to="/portfolio" variant="text">{t.hero.ctaPortfolio}</ButtonLink>
           </div>
+          <p className="mt-7 max-w-2xl border-l-2 border-accent pl-4 text-sm font-medium text-muted">
+            {t.hero.proof}
+          </p>
+        </div>
+        <div className="relative grid grid-cols-[.82fr_1fr] items-end gap-3 lg:gap-4">
+          <PhotoFrame id="portrait" priority showCaption={false} className="translate-y-6" />
+          <PhotoFrame id="vanThreeQuarter" priority showCaption={false} />
         </div>
       </div>
     </section>

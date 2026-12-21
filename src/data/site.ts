@@ -12,18 +12,18 @@ export const site = {
   linkedin: "https://linkedin.com/in/iamjuandiego",
   bookUrl: "https://leanpub.com/comoserprogramador",
   bookTitle: "Como ser Programador",
-  email: "[EDITAR: email]",
-  priceFrom: "[EDITAR: desde ___ €]",
-  leadTime: "[EDITAR: plazo habitual]",
-  /** URL https que reciba POST JSON. Mientras sea un marcador, el formulario no finge un envío. */
-  formEndpoint: "[EDITAR: destino del formulario]",
+  email: "hola@iamjuandiego.com",
+  priceFrom: "",
+  leadTime: "",
+  /** URL https que reciba POST JSON. Vacío = el formulario abre el cliente de correo. */
+  formEndpoint: "",
   /** "none" hasta que pegues un ID real. Luego "ga4" o "plausible". */
   analyticsProvider: "none" as "none" | "ga4" | "plausible",
-  analyticsId: "[EDITAR: GA4/Plausible ID]",
-  legalName: "[EDITAR: nombre y apellidos]",
-  taxId: "[EDITAR: NIF/NIE]",
-  address: "[EDITAR: domicilio]",
-  host: "[EDITAR: proveedor de hosting]",
-  retention: "[EDITAR: plazo de conservación]",
-  legalReview: "[EDITAR: revisar textos legales con asesoría antes de publicar]"
+  analyticsId: "",
+  legalName: "",
+  taxId: "",
+  address: "",
+  host: "",
+  retention: "",
+  legalReview: ""
 };

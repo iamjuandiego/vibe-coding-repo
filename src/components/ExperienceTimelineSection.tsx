@@ -24,7 +24,7 @@ export default function ExperienceTimelineSection(): JSX.Element {
             <p className="mt-3 break-words text-sm text-white/75">{item.summary[locale]}</p>
             <ul className="mt-4 space-y-2 break-words text-sm text-white/75">
               {item.points?.map((point, pointIdx) => (
-                <li key={pointIdx}>- {point[locale]}</li>
+                <li key={pointIdx} className="border-l-2 border-accent pl-3">{point[locale]}</li>
               ))}
             </ul>
             {item.chapters && item.chapters.length > 0 ? (
@@ -36,7 +36,7 @@ export default function ExperienceTimelineSection(): JSX.Element {
                     </h4>
                     <ul className="mt-2 space-y-2 break-words text-sm text-white/75">
                       {chapter.points.map((point, pointIdx) => (
-                        <li key={pointIdx}>- {point[locale]}</li>
+                        <li key={pointIdx} className="border-l-2 border-accent pl-3">{point[locale]}</li>
                       ))}
                     </ul>
                   </div>
