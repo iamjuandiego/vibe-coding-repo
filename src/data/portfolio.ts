@@ -216,7 +216,7 @@ export const projects: Project[] = [
       "public void scheduleNightDeployment(ReleasePlan plan) {\n    if (!windowValidator.isAllowed(plan.window())) return;\n    deploymentService.deploy(plan);\n    notifier.broadcastStatus(plan);\n}"
   },
   {
-    slug: "devops-platform",
+    slug: "devops-platform-maintenance",
     kind: "technical",
     photo: "systems",
     category: { es: "Fiabilidad", en: "Reliability" },

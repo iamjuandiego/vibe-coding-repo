@@ -41,7 +41,7 @@ export function Seo({
 
   useEffect(() => {
     const url = `${site.domain}${path}`;
-    const image = `${site.domain}/og.png`;
+    const image = `${site.domain}/og.svg`;
     document.title = title;
     upsertMeta("name", "description", description);
     upsertMeta("property", "og:title", title);
@@ -75,3 +75,5 @@ export function Seo({
 
   return null;
 }
+
+export default Seo;
