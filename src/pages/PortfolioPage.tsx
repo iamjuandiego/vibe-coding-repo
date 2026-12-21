@@ -27,11 +27,6 @@ export default function PortfolioPage(): JSX.Element {
                 <ButtonLink to={`/portfolio/${project.slug}`} variant="secondary">{t.portfolio.viewCase}</ButtonLink>
               </article>
             ))}
-            <article className="rounded-3xl border border-dashed border-line p-5 sm:p-7">
-              <h3 className="font-display text-2xl font-semibold">{t.portfolio.nextTitle}</h3>
-              <p className="mt-3 text-sm leading-relaxed text-muted">{t.portfolio.nextText}</p>
-              <ButtonLink to="/contacto?tipo=web" variant="text">{t.portfolio.nextCta}</ButtonLink>
-            </article>
           </div>
         </section>
 

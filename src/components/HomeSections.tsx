@@ -54,7 +54,7 @@ export function HomeSections(): JSX.Element {
       <section className="mx-auto max-w-page px-4 py-10 sm:px-6 sm:py-14">
         <div className="flex flex-col gap-4 rounded-3xl bg-ink px-5 py-7 text-paper sm:flex-row sm:items-center sm:justify-between sm:px-8">
           <div>
-            <h2 className="font-display text-[clamp(1.7rem,3vw,2.4rem)] font-semibold tracking-tight">{t.home.closing}</h2>
+            <h2 className="font-display text-[clamp(1.5rem,3vw,2.4rem)] font-semibold tracking-tight text-balance">{t.home.closing}</h2>
             <a className="mt-2 inline-flex min-h-11 items-center text-sm underline underline-offset-4" href="mailto:hola@iamjuandiego.com">
               hola@iamjuandiego.com
             </a>

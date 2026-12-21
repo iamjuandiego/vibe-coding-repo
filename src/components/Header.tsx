@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { useLocale } from "../context/LocaleContext";
 import { useTheme } from "../context/ThemeContext";
@@ -51,96 +52,151 @@ export function Header(): JSX.Element {
     );
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-paper/95 shadow-sm backdrop-blur-xl">
-      <div className="mx-auto flex max-w-page items-center gap-3 px-4 py-3 sm:px-6">
-        <Link to="/" className="font-display text-xl font-semibold tracking-tight text-ink">
-          iamjuandiego
-        </Link>
-        <nav className="ml-auto hidden items-center gap-1 xl:flex" aria-label={labels.home}>
-          {links.map((link) => (
-            <NavLink key={link.key} to={link.to} end={link.end} className={linkClass}>
-              {labels[link.key]}
-            </NavLink>
-          ))}
-        </nav>
-        <div className="ml-auto flex items-center gap-2 xl:ml-3">
-          <div className="flex rounded-full border border-line p-0.5" role="group" aria-label={labels.language}>
-            {(["es", "en"] as const).map((code) => (
-              <button
-                key={code}
-                type="button"
-                className={cx(
-                  "min-h-11 min-w-11 rounded-full px-2 text-xs font-semibold",
-                  locale === code ? "bg-ink text-paper" : "text-ink"
-                )}
-                aria-pressed={locale === code}
-                onClick={() => setLocale(code)}
-              >
-                {code.toUpperCase()}
-              </button>
-            ))}
-          </div>
-          <button
-            type="button"
-            className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-line text-ink"
-            onClick={toggleTheme}
-            aria-label={theme === "dark" ? labels.themeToLight : labels.themeToDark}
-            aria-pressed={theme === "dark"}
-          >
-            {theme === "dark" ? <SunIcon /> : <MoonIcon />}
-          </button>
-          <Link to="/contacto" className="hidden min-h-11 items-center rounded-full bg-accent px-4 text-sm font-semibold text-accentInk xl:inline-flex">
-            {labels.cta}
+    <>
+      <header className="sticky top-0 z-40 border-b border-line bg-paper/95 shadow-sm backdrop-blur-xl">
+        <div className="mx-auto flex max-w-page items-center gap-3 px-4 py-3 sm:px-6">
+          <Link to="/" className="font-display text-xl font-semibold tracking-tight text-ink">
+            iamjuandiego
           </Link>
-          <button
-            ref={menuButtonRef}
-            type="button"
-            className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-line xl:hidden"
-            aria-expanded={open}
-            aria-controls="menu-movil"
-            onClick={() => setOpen(true)}
-          >
-            <span className="sr-only">{labels.openMenu}</span>
-            <span aria-hidden="true" className="flex flex-col gap-1.5">
-              <span className="block h-0.5 w-4 bg-ink" />
-              <span className="block h-0.5 w-4 bg-ink" />
-              <span className="block h-0.5 w-4 bg-ink" />
-            </span>
-          </button>
-        </div>
-      </div>
-      {open ? (
-        <div className="fixed inset-0 z-50 overflow-y-auto bg-paper text-ink shadow-2xl backdrop-blur-xl xl:hidden" id="menu-movil" role="dialog" aria-modal="true" aria-label={labels.openMenu}>
-          <div className="flex items-center justify-between px-4 py-3">
-            <p className="font-display text-xl">iamjuandiego</p>
+          <nav className="ml-auto hidden items-center gap-1 xl:flex" aria-label={labels.home}>
+            {links.map((link) => (
+              <NavLink key={link.key} to={link.to} end={link.end} className={linkClass}>
+                {labels[link.key]}
+              </NavLink>
+            ))}
+          </nav>
+          <div className="ml-auto flex items-center gap-2 xl:ml-3">
+            <LanguageControl locale={locale} setLocale={setLocale} label={labels.language} />
+            <ThemeControl
+              theme={theme}
+              toggleTheme={toggleTheme}
+              toLight={labels.themeToLight}
+              toDark={labels.themeToDark}
+            />
+            <Link to="/contacto" className="hidden min-h-11 items-center rounded-full bg-accent px-4 text-sm font-semibold text-accentInk xl:inline-flex">
+              {labels.cta}
+            </Link>
             <button
-              ref={closeRef}
+              ref={menuButtonRef}
               type="button"
-              className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-line"
-              onClick={() => {
-                setOpen(false);
-                menuButtonRef.current?.focus();
-              }}
+              className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-line xl:hidden"
+              aria-expanded={open}
+              aria-controls="menu-movil"
+              onClick={() => setOpen(true)}
             >
-              <span className="sr-only">{labels.closeMenu}</span>
-              <span aria-hidden="true" className="text-xl leading-none">
-                ×
+              <span className="sr-only">{labels.openMenu}</span>
+              <span aria-hidden="true" className="flex flex-col gap-1.5">
+                <span className="block h-0.5 w-4 bg-ink" />
+                <span className="block h-0.5 w-4 bg-ink" />
+                <span className="block h-0.5 w-4 bg-ink" />
               </span>
             </button>
           </div>
-          <nav className="flex flex-col gap-1 px-4" aria-label={labels.home}>
-            {links.map((link) => (
-              <Link key={link.key} to={link.to} className="min-h-12 rounded-2xl px-3 py-3 text-lg font-medium text-ink hover:bg-elevated">
-                {labels[link.key]}
-              </Link>
-            ))}
-            <Link to="/contacto" className="mt-4 inline-flex min-h-12 items-center justify-center rounded-full bg-accent px-5 font-semibold text-accentInk">
-              {labels.cta}
-            </Link>
-          </nav>
         </div>
-      ) : null}
-    </header>
+      </header>
+      {open
+        ? createPortal(
+            <div
+              className="fixed inset-0 z-[100] overflow-y-auto bg-paper text-ink shadow-2xl backdrop-blur-xl xl:hidden"
+              id="menu-movil"
+              role="dialog"
+              aria-modal="true"
+              aria-label={labels.openMenu}
+            >
+              <div className="mx-auto flex max-w-page items-center justify-between px-4 py-3 sm:px-6">
+                <p className="font-display text-xl">iamjuandiego</p>
+                <button
+                  ref={closeRef}
+                  type="button"
+                  className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-line"
+                  onClick={() => {
+                    setOpen(false);
+                    menuButtonRef.current?.focus();
+                  }}
+                >
+                  <span className="sr-only">{labels.closeMenu}</span>
+                  <span aria-hidden="true" className="text-xl leading-none">
+                    ×
+                  </span>
+                </button>
+              </div>
+              <div className="mx-auto flex max-w-page items-center justify-between gap-4 px-4 pb-4 sm:px-6">
+                <LanguageControl locale={locale} setLocale={setLocale} label={labels.language} />
+                <ThemeControl
+                  theme={theme}
+                  toggleTheme={toggleTheme}
+                  toLight={labels.themeToLight}
+                  toDark={labels.themeToDark}
+                />
+              </div>
+              <nav className="mx-auto flex max-w-page flex-col gap-1 px-4 sm:px-6" aria-label={labels.home}>
+                {links.map((link) => (
+                  <Link key={link.key} to={link.to} className="inline-flex min-h-12 items-center rounded-2xl px-3 py-3 text-lg font-medium text-ink hover:bg-elevated">
+                    {labels[link.key]}
+                  </Link>
+                ))}
+                <Link to="/contacto" className="mt-4 inline-flex min-h-12 items-center justify-center rounded-full bg-accent px-5 font-semibold text-accentInk">
+                  {labels.cta}
+                </Link>
+              </nav>
+            </div>,
+            document.body
+          )
+        : null}
+    </>
+  );
+}
+
+function LanguageControl({
+  locale,
+  setLocale,
+  label
+}: {
+  locale: "es" | "en";
+  setLocale: (locale: "es" | "en") => void;
+  label: string;
+}): JSX.Element {
+  return (
+    <div className="flex rounded-full border border-line p-0.5" role="group" aria-label={label}>
+      {(["es", "en"] as const).map((code) => (
+        <button
+          key={code}
+          type="button"
+          className={cx(
+            "min-h-11 min-w-11 rounded-full px-2 text-xs font-semibold",
+            locale === code ? "bg-ink text-paper" : "text-ink"
+          )}
+          aria-pressed={locale === code}
+          onClick={() => setLocale(code)}
+        >
+          {code.toUpperCase()}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+function ThemeControl({
+  theme,
+  toggleTheme,
+  toLight,
+  toDark
+}: {
+  theme: "light" | "dark";
+  toggleTheme: () => void;
+  toLight: string;
+  toDark: string;
+}): JSX.Element {
+  return (
+    <button
+      type="button"
+      className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-line text-ink"
+      onClick={toggleTheme}
+      aria-label={theme === "dark" ? toLight : toDark}
+      aria-pressed={theme === "dark"}
+    >
+      {theme === "dark" ? <SunIcon /> : <MoonIcon />}
+    </button>
   );
 }
 
