@@ -6,6 +6,8 @@ export const es = {
     servicesTitle: "Servicios",
     servicesDescription:
       "Webs con IA y criterio humano para negocios y creadores, y colaboraciones de contenido en tech, caravana y Málaga.",
+    collaborationsTitle: "Colaboremos",
+    collaborationsDescription: "Contenido y colaboraciones de Juan Diego en tecnología, vida con caravana y negocios locales.",
     portfolioTitle: "Portfolio",
     portfolioDescription:
       "Casos de marca y sistemas backend descritos con sobriedad: transacciones, integración, plataforma y mensajería.",
@@ -23,14 +25,14 @@ export const es = {
     legalDescription: "Datos identificativos y condiciones de uso de iamjuandiego.com.",
     notFoundTitle: "Página no encontrada",
     notFoundDescription: "Esa ruta no existe en iamjuandiego.com.",
-    ogAlt: "Juan Diego · Tech & Caravana. Tarjeta de marca. El retrato real se sustituye cuando esté la foto."
+    ogAlt: "Juan Diego · Tech & Caravana"
   },
   nav: {
     home: "Inicio",
     services: "Servicios",
     portfolio: "Portfolio",
     caravan: "Caravana",
-    content: "Contenido",
+    collaborate: "Colaboremos",
     cv: "CV",
     contact: "Contacto",
     cta: "Trabajemos juntos",
@@ -47,17 +49,38 @@ export const es = {
     legal: "Aviso legal",
     book: "Libro",
     note: "Hecho en Málaga. Caravana en camino.",
-    bio: "🇨🇴 + 🇪🇸 | Hybrid Family · Software Engineer · Papá · Málaga"
+    bio: "🇨🇴 + 🇪🇸 | Familia híbrida · Ingeniero de software · Papá · Málaga",
+    navigation: "Navegación"
   },
   hero: {
     eyebrow: "Hybrid Family · Málaga · Tech & Caravana",
-    title: "Construyo tecnología, contenido y una vida con más libertad.",
-    subtitle:
-      "Soy Juan Diego, Software Engineer y creador de contenido. Ayudo a marcas y negocios a contar mejor lo que hacen, creo webs con IA y documento el proceso de poner mi caravana en camino.",
-    ctaWeb: "Crear mi web con IA",
-    ctaCollab: "Colaboraciones",
-    ctaPortfolio: "Ver portfolio",
+    title: "Juan Diego · Tech & Caravana",
+    identity: "Software Engineer y creador de contenido en Málaga.",
+    intro:
+      "De Colombia a España: trabajo en ingeniería de software, soy padre, creo contenido y preparo una autocaravana para su primera salida.",
+    cta: "Trabajemos juntos",
+    aboutLink: "Conóceme",
     proof: "+1,5M reproducciones en un reel · SPICY Podcast · Backend bancario en producción"
+  },
+  home: {
+    aboutTitle: "Hola, soy Juan Diego",
+    aboutText:
+      "Viajé de Colombia a España y trabajo como ingeniero de software. Soy padre, disfruto la naturaleza y estoy poniendo en camino una McLouis Tandy 621 M700 capuchina.",
+    pathsTitle: "Tres formas de colaborar",
+    paths: [
+      { title: "Caravana", text: "Una autocaravana comprada y todavía en preparación.", link: "Ver la caravana", to: "/caravana" },
+      { title: "Colaboremos", text: "Contenido honesto sobre tech, caravana y Málaga.", link: "Proponer colaboración", to: "/colaboremos" },
+      { title: "Servicios: webs con IA", text: "Webs útiles, hechas con IA y criterio humano.", link: "Ver servicios", to: "/servicios" }
+    ],
+    cvLine: "¿Buscas mi perfil técnico?",
+    cvLink: "Ver CV",
+    caravanTitle: "Caravana en camino",
+    caravanState: "Comprada · en preparación · seguro pendiente",
+    caravanLink: "Ver la caravana",
+    selectedTitle: "Trabajo seleccionado",
+    selectedCase: "Una marca personal bilingüe, con portfolio y captación.",
+    selectedLink: "Ver portfolio",
+    closing: "¿Creamos algo juntos?"
   },
   paths: {
     eyebrow: "Tres caminos",
@@ -134,7 +157,7 @@ export const es = {
   },
   portfolio: {
     eyebrow: "Portfolio",
-    title: "Trabajo que se puede contar.",
+    title: "Casos de portfolio",
     text: "Un caso de marca y varios sistemas reales, descritos por el problema y el efecto. Sin clientes inventados.",
     brandTitle: "Marca y webs",
     technicalTitle: "Sistemas backend",
@@ -174,7 +197,7 @@ export const es = {
       current: "En curso",
       upcoming: "Pendiente"
     },
-    galleryTitle: "La McLouis, cuando lleguen las fotos",
+    galleryTitle: "Interior y detalles",
     specNote:
       "Las fichas públicas del Tandy 621 describen una capuchina sobre Fiat Ducato, en torno a 6,82 m. El detalle M700 lo mantengo como en mi unidad. Las medidas finas las confirmo con la documentación, no con un catálogo genérico.",
     referenceTitle: "Referencias consultadas, no usadas como foto",
@@ -186,7 +209,7 @@ export const es = {
   },
   content: {
     eyebrow: "Contenido y colaboraciones",
-    title: "Historias útiles, con nombre y apellido.",
+    title: "Contenido y colaboraciones",
     text: "Tech que se entiende, la caravana como proyecto real, la familia entre Colombia y España, y Málaga de cerca. Colaboro con marcas y negocios locales cuando el encaje es honesto.",
     themesTitle: "Temas",
     themes: [
@@ -207,7 +230,7 @@ export const es = {
     proofs: [
       "Un reel de tecnología superó 1,5 millones de reproducciones y 100.000 me gusta.",
       "SPICY Podcast, con fotos junto a Willyrex.",
-      "Libro “Como ser Programador”, en Leanpub."
+      "Libro “Cómo ser Programador”, en Leanpub."
     ],
     disclaimer: "No prometo ventas ni un alcance garantizado. Prometo piezas cuidadas y alineadas con la marca.",
     cta: "Proponer una colaboración",
@@ -293,7 +316,7 @@ export const es = {
   },
   privacy: {
     intro:
-      "Texto base, escrito para revisarse antes de publicar. Explica qué pasa con los datos que envías desde el formulario.",
+      "Información sobre los datos que se recogen cuando envías el formulario de contacto.",
     controllerTitle: "Responsable",
     controllerBody: "La web la publica Juan Diego, bajo la marca iamjuandiego.",
     dataTitle: "Datos que recoges si escribes",
@@ -306,16 +329,16 @@ export const es = {
     retentionBody: "El tiempo necesario para gestionar la conversación y las obligaciones asociadas.",
     recipientsTitle: "Destinatarios",
     recipientsBody:
-      "El destino técnico del formulario y el proveedor de hosting, cuando estén indicados. No vendo los datos.",
+      "El proveedor del formulario cuando se conecte y el servicio de alojamiento de esta web. No vendo los datos.",
     rightsTitle: "Derechos",
     rightsBody:
-      "Puedes pedir acceso, rectificación, supresión, oposición y limitación, y reclamar ante la Agencia Española de Protección de Datos. Escríbeme al email de contacto cuando esté publicado.",
+      "Puedes pedir acceso, rectificación, supresión, oposición y limitación, y reclamar ante la Agencia Española de Protección de Datos. Escríbeme al email de contacto.",
     cookiesTitle: "Cookies",
     cookiesBody:
       "La web no usa cookies de publicidad. La preferencia de idioma, tema y, si la aceptas, la analítica se guardan en el navegador. La analítica solo se carga con un identificador real y con tu consentimiento."
   },
   legal: {
-    intro: "Datos identificativos y condiciones básicas de uso. Revísalos con los datos reales antes de dar la web por publicada.",
+    intro: "Información del titular y condiciones básicas de uso de este sitio web.",
     owner: "Titular",
     brand: "Marca",
     tax: "NIF/NIE",
@@ -328,13 +351,14 @@ export const es = {
       "Los textos y la estructura de esta web son de su titular. Las marcas de terceros que se mencionan, incluida McLouis, pertenecen a sus dueños. Las fichas técnicas enlazadas son referencias, no material propio.",
     liabilityTitle: "Responsabilidad",
     liabilityBody:
-      "La información de servicios, precios y plazos es orientativa hasta que esos marcadores se sustituyan y se confirme una propuesta. El contenido no promete resultados de audiencia ni de ventas."
+      "La información publicada no constituye una garantía de resultados de audiencia ni de ventas. Cada servicio se concreta en una propuesta acordada."
   },
   photos: {
-    replace: "Sustituir foto",
-    pending: "Marcador",
-    notMyVan: "Ilustración de referencia. No es una foto de mi McLouis Tandy 621 M700 capuchina.",
-    size: "Tamaño recomendado"
+    replace: "",
+    pending: "",
+    notMyVan: "",
+    size: "",
+    placeholder: "Ilustración decorativa."
   },
   notFound: {
     title: "Esta página no está en el mapa.",
@@ -343,8 +367,17 @@ export const es = {
   },
   terminal: {
     help: "Comandos: help, email, instagram, linkedin, book, clear",
-    emailMissing: "El email público todavía es un marcador. Mientras tanto, Instagram es el canal directo.",
-    unknown: "No conozco ese comando. Prueba help."
+    contact: "Disponible para conversaciones de ingeniería de backend y oportunidades de equipo.",
+    emailMissing: "Email: hola@iamjuandiego.com",
+    unknown: "No conozco ese comando. Prueba help.",
+    input: "Escribe: contact, email, linkedin, instagram, book",
+    run: "Ejecutar",
+    reset: "Reiniciar",
+    title: "Terminal de contacto",
+    email: "Email: hola@iamjuandiego.com",
+    linkedin: "LinkedIn: https://linkedin.com/in/iamjuandiego",
+    instagram: "Instagram: https://instagram.com/iamjuandiego",
+    book: "Libro: https://leanpub.com/comoserprogramador"
   }
 };
 

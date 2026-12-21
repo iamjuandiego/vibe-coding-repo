@@ -17,9 +17,9 @@ module.exports = {
         earth: "rgb(var(--earth) / <alpha-value>)"
       },
       fontFamily: {
-        sans: ["Outfit", "Avenir Next", "Segoe UI", "sans-serif"],
-        display: ["Fraunces", "Iowan Old Style", "Palatino", "Georgia", "serif"],
-        mono: ["IBM Plex Mono", "ui-monospace", "monospace"]
+        sans: ["-apple-system", "BlinkMacSystemFont", "SF Pro Display", "SF Pro Text", "Helvetica Neue", "Arial", "sans-serif"],
+        display: ["-apple-system", "BlinkMacSystemFont", "SF Pro Display", "SF Pro Text", "Helvetica Neue", "Arial", "sans-serif"],
+        mono: ["ui-monospace", "SFMono-Regular", "Menlo", "monospace"]
       },
       boxShadow: {
         lift: "0 18px 40px rgb(var(--shadow) / 0.14)"

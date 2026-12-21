@@ -10,12 +10,14 @@ import CvPage from "./pages/CvPage";
 import ContactPage from "./pages/ContactPage";
 import PrivacyPage from "./pages/PrivacyPage";
 import LegalPage from "./pages/LegalPage";
+import CollaborationsPage from "./pages/CollaborationsPage";
 
 export default function App(): JSX.Element {
   return (
     <Routes>
       <Route path="/" element={<HomePage />} />
       <Route path="/servicios" element={<ServicesPage />} />
+      <Route path="/colaboremos" element={<CollaborationsPage />} />
       <Route path="/portfolio" element={<PortfolioPage />} />
       <Route path="/portfolio/:slug" element={<BrandProjectPage />} />
       <Route path="/caravana" element={<CaravanPage />} />

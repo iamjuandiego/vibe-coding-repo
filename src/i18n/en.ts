@@ -8,6 +8,8 @@ export const en: Copy = {
     servicesTitle: "Services",
     servicesDescription:
       "Websites built with AI and human judgment for businesses and creators, plus content collaborations in tech, motorhomes and Málaga.",
+    collaborationsTitle: "Collaborations",
+    collaborationsDescription: "Juan Diego's content and collaborations in technology, motorhome life and local business.",
     portfolioTitle: "Portfolio",
     portfolioDescription:
       "Brand work and backend systems told plainly: transactions, integration, platform work and messaging.",
@@ -25,14 +27,14 @@ export const en: Copy = {
     legalDescription: "Identity details and terms of use for iamjuandiego.com.",
     notFoundTitle: "Page not found",
     notFoundDescription: "That route does not exist on iamjuandiego.com.",
-    ogAlt: "Juan Diego · Tech & Caravan. Brand card. The real portrait replaces it when the photo is ready."
+    ogAlt: "Juan Diego · Tech & Caravan"
   },
   nav: {
     home: "Home",
     services: "Services",
     portfolio: "Portfolio",
     caravan: "Motorhome",
-    content: "Content",
+    collaborate: "Collaborate",
     cv: "CV",
     contact: "Contact",
     cta: "Let’s work together",
@@ -49,17 +51,38 @@ export const en: Copy = {
     legal: "Legal notice",
     book: "Book",
     note: "Made in Málaga. Motorhome on the way.",
-    bio: "🇨🇴 + 🇪🇸 | Hybrid Family · Software Engineer · Dad · Málaga"
+    bio: "🇨🇴 + 🇪🇸 | Hybrid Family · Software Engineer · Dad · Málaga",
+    navigation: "Navigation"
   },
   hero: {
     eyebrow: "Hybrid Family · Málaga · Tech & Caravan",
-    title: "I build technology, content and a life with more freedom.",
-    subtitle:
-      "I’m Juan Diego, a software engineer and content creator. I help brands and businesses tell a clearer story, I build websites with AI, and I document getting my motorhome on the road.",
-    ctaWeb: "Build my site with AI",
-    ctaCollab: "Collaborations",
-    ctaPortfolio: "View portfolio",
+    title: "Juan Diego · Tech & Caravan",
+    identity: "Software Engineer and content creator in Málaga.",
+    intro:
+      "From Colombia to Spain: I work in software engineering, I’m a dad, I create content and I’m preparing a motorhome for its first trip.",
+    cta: "Let’s work together",
+    aboutLink: "Get to know me",
     proof: "+1.5M views on one reel · SPICY Podcast · Banking backend in production"
+  },
+  home: {
+    aboutTitle: "Hi, I’m Juan Diego",
+    aboutText:
+      "I moved from Colombia to Spain and work as a software engineer. I’m a dad, love nature and I’m getting a McLouis Tandy 621 M700 overcab ready for the road.",
+    pathsTitle: "Three ways to work together",
+    paths: [
+      { title: "Motorhome", text: "Bought and still being prepared.", link: "See the motorhome", to: "/caravana" },
+      { title: "Collaborate", text: "Honest content about tech, motorhomes and Málaga.", link: "Propose a collaboration", to: "/colaboremos" },
+      { title: "AI websites", text: "Useful websites, built with AI and human judgment.", link: "Explore services", to: "/servicios" }
+    ],
+    cvLine: "Looking for my technical profile?",
+    cvLink: "View CV",
+    caravanTitle: "Motorhome on the way",
+    caravanState: "Bought · being prepared · insurance pending",
+    caravanLink: "See the motorhome",
+    selectedTitle: "Selected work",
+    selectedCase: "A bilingual personal brand with portfolio and contact paths.",
+    selectedLink: "View portfolio",
+    closing: "Shall we make something together?"
   },
   paths: {
     eyebrow: "Three ways in",
@@ -129,7 +152,7 @@ export const en: Copy = {
   },
   portfolio: {
     eyebrow: "Portfolio",
-    title: "Work I can actually describe.",
+    title: "Portfolio cases",
     text: "One brand case and several real systems, told through the problem and the effect. No invented clients.",
     brandTitle: "Brand and websites",
     technicalTitle: "Backend systems",
@@ -169,7 +192,7 @@ export const en: Copy = {
       current: "In progress",
       upcoming: "Not yet"
     },
-    galleryTitle: "The McLouis, once the photos are in",
+    galleryTitle: "Interior and details",
     specNote:
       "Public spec sheets for the Tandy 621 describe an overcab on a Fiat Ducato, around 6.82 m long. I keep the M700 name as it appears on my own unit. I’ll confirm the fine measurements from the paperwork, not from a generic brochure.",
     referenceTitle: "References I checked, and did not use as photos",
@@ -181,7 +204,7 @@ export const en: Copy = {
   },
   content: {
     eyebrow: "Content and collaborations",
-    title: "Useful stories, with a name attached.",
+    title: "Content and collaborations",
     text: "Tech that makes sense, the motorhome as a real project, a family between Colombia and Spain, and Málaga up close. I work with brands and local businesses when the fit is honest.",
     themesTitle: "Themes",
     themes: [
@@ -202,7 +225,7 @@ export const en: Copy = {
     proofs: [
       "A tech reel passed 1.5 million views and 100,000 likes.",
       "SPICY Podcast, with photos alongside Willyrex.",
-      "The book “Como ser Programador”, on Leanpub."
+      "The book “Cómo ser Programador”, on Leanpub."
     ],
     disclaimer: "I don’t promise sales or a guaranteed reach. I promise careful pieces that fit the brand.",
     cta: "Propose a collaboration",
@@ -289,7 +312,7 @@ export const en: Copy = {
     reject: "Refuse"
   },
   privacy: {
-    intro: "A base text, written to be reviewed before launch. It explains what happens to the details you send from the form.",
+    intro: "Information about the details collected when you send the contact form.",
     controllerTitle: "Controller",
     controllerBody: "This site is published by Juan Diego, under the brand iamjuandiego.",
     dataTitle: "What you send if you write",
@@ -301,16 +324,16 @@ export const en: Copy = {
     retentionTitle: "Retention",
     retentionBody: "As long as needed to handle the conversation and any related obligations.",
     recipientsTitle: "Recipients",
-    recipientsBody: "The technical destination of the form and the host, once they are filled in. I don’t sell the data.",
+    recipientsBody: "The form provider when connected and this website’s hosting provider. I don’t sell the data.",
     rightsTitle: "Rights",
     rightsBody:
-      "You can ask for access, correction, deletion, objection and restriction, and you can complain to the Spanish Data Protection Agency. Write to the contact email once it is published.",
+      "You can ask for access, correction, deletion, objection and restriction, and you can complain to the Spanish Data Protection Agency. Write to the contact email.",
     cookiesTitle: "Cookies",
     cookiesBody:
       "The site does not use advertising cookies. Language, theme and, if you accept it, analytics are stored in the browser. Analytics loads only with a real identifier and your consent."
   },
   legal: {
-    intro: "Identity details and basic terms of use. Review them with the real data before treating the site as launched.",
+    intro: "Information about the site owner and basic terms of use for this website.",
     owner: "Owner",
     brand: "Brand",
     tax: "Tax ID",
@@ -323,13 +346,14 @@ export const en: Copy = {
       "The copy and structure of this site belong to its owner. Third-party marks mentioned here, including McLouis, belong to their owners. Linked spec sheets are references, not my material.",
     liabilityTitle: "Liability",
     liabilityBody:
-      "Service, price and timeline information is indicative until those placeholders are replaced and a proposal is confirmed. The content does not promise audience or sales results."
+      "Published information does not guarantee audience or sales results. Each service is defined in an agreed proposal."
   },
   photos: {
-    replace: "Replace photo",
-    pending: "Placeholder",
-    notMyVan: "Reference illustration. Not a photo of my McLouis Tandy 621 M700 overcab.",
-    size: "Recommended size"
+    replace: "",
+    pending: "",
+    notMyVan: "",
+    size: "",
+    placeholder: "Decorative illustration."
   },
   notFound: {
     title: "This page isn’t on the map.",
@@ -338,7 +362,16 @@ export const en: Copy = {
   },
   terminal: {
     help: "Commands: help, email, instagram, linkedin, book, clear",
-    emailMissing: "The public email is still a placeholder. Instagram is the direct channel for now.",
-    unknown: "I don’t know that command. Try help."
+    contact: "Open to backend engineering conversations and team-focused opportunities.",
+    emailMissing: "Email: hola@iamjuandiego.com",
+    unknown: "I don’t know that command. Try help.",
+    input: "Type: contact, email, linkedin, instagram, book",
+    run: "Run",
+    reset: "Reset",
+    title: "Contact terminal",
+    email: "Email: hola@iamjuandiego.com",
+    linkedin: "LinkedIn: https://linkedin.com/in/iamjuandiego",
+    instagram: "Instagram: https://instagram.com/iamjuandiego",
+    book: "Book: https://leanpub.com/comoserprogramador"
   }
 };

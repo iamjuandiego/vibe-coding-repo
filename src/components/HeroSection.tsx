@@ -1,6 +1,7 @@
 import { useLocale } from "../context/LocaleContext";
 import { ButtonLink } from "./ui";
 import { PhotoFrame } from "./PhotoFrame";
+import { Link } from "react-router-dom";
 
 export default function HeroSection(): JSX.Element {
   const { t } = useLocale();
@@ -11,25 +12,22 @@ export default function HeroSection(): JSX.Element {
         <div className="relative z-10 min-w-0">
           <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accentText">{t.hero.eyebrow}</p>
           <h1 className="mt-5 max-w-4xl font-display text-[clamp(2.7rem,7vw,5.8rem)] font-semibold leading-[0.98] tracking-tight text-balance">
-            Juan Diego
-            <span className="mt-3 block text-[0.48em] tracking-normal text-muted">· Tech &amp; Caravana</span>
-          </h1>
-          <p className="mt-6 max-w-3xl font-display text-[clamp(1.55rem,4vw,3.15rem)] font-semibold leading-[1.08] text-balance">
             {t.hero.title}
-          </p>
-          <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">{t.hero.subtitle}</p>
+          </h1>
+          <p className="mt-5 font-display text-[clamp(1.3rem,2.4vw,1.8rem)] font-semibold tracking-tight">{t.hero.identity}</p>
+          <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">{t.hero.intro}</p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <ButtonLink to="/servicios">{t.hero.ctaWeb}</ButtonLink>
-            <ButtonLink to="/contacto?tipo=colaboracion" variant="secondary">{t.hero.ctaCollab}</ButtonLink>
-            <ButtonLink to="/portfolio" variant="text">{t.hero.ctaPortfolio}</ButtonLink>
+            <ButtonLink to="/contacto">{t.hero.cta}</ButtonLink>
+            <Link to="#sobre-mi" className="inline-flex min-h-11 items-center px-2 text-sm font-medium text-muted underline decoration-line underline-offset-4">
+              {t.hero.aboutLink}
+            </Link>
           </div>
           <p className="mt-7 max-w-2xl border-l-2 border-accent pl-4 text-sm font-medium text-muted">
             {t.hero.proof}
           </p>
         </div>
-        <div className="relative grid grid-cols-[.82fr_1fr] items-end gap-3 lg:gap-4">
-          <PhotoFrame id="portrait" priority showCaption={false} className="translate-y-6" />
-          <PhotoFrame id="vanThreeQuarter" priority showCaption={false} />
+        <div className="mx-auto w-full max-w-sm lg:max-w-md">
+          <PhotoFrame id="portrait" priority showCaption={false} />
         </div>
       </div>
     </section>

@@ -4,7 +4,6 @@ import { Header } from "../components/Header";
 import Footer from "../components/Footer";
 import Seo from "../components/Seo";
 import { ContactForm } from "../components/ContactForm";
-import ContactTerminal from "../components/ContactTerminal";
 import { PageIntro } from "../components/ui";
 import { useLocale } from "../context/LocaleContext";
 import { site } from "../data/site";
@@ -14,8 +13,8 @@ export default function ContactPage(): JSX.Element {
   const location = useLocation();
   const initialType = useMemo(() => {
     const type = new URLSearchParams(location.search).get("tipo");
-    return type === "web" || type === "colaboracion" || type === "laboral"
-      ? type === "colaboracion" ? "collab" : type === "laboral" ? "technical" : "web"
+    return type === "web" || type === "colaboracion" || type === "laboral" || type === "technical"
+      ? type === "colaboracion" ? "collab" : type === "laboral" || type === "technical" ? "technical" : "web"
       : "";
   }, [location.search]);
 
@@ -45,11 +44,6 @@ export default function ContactPage(): JSX.Element {
               <a className="inline-flex min-h-11 items-center font-medium underline underline-offset-4" href={site.instagram} target="_blank" rel="noreferrer">Instagram · {site.instagramHandle}</a>
               <a className="inline-flex min-h-11 items-center font-medium underline underline-offset-4" href={site.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
               <a className="inline-flex min-h-11 items-center font-medium underline underline-offset-4" href={site.bookUrl} target="_blank" rel="noreferrer">{site.bookTitle}</a>
-            </div>
-            <div className="mt-6 border-t border-line pt-5">
-              <h3 className="font-display text-lg font-semibold">{t.cv.terminalTitle}</h3>
-              <p className="mt-2 text-sm text-muted">{t.cv.terminalNote}</p>
-              <ContactTerminal />
             </div>
           </aside>
         </div>

@@ -6,10 +6,10 @@ import { cx } from "./ui";
 
 const links = [
   { key: "home", to: "/", end: true },
+  { key: "caravan", to: "/caravana", end: false },
+  { key: "collaborate", to: "/colaboremos", end: false },
   { key: "services", to: "/servicios", end: false },
   { key: "portfolio", to: "/portfolio", end: false },
-  { key: "caravan", to: "/caravana", end: false },
-  { key: "content", to: "/#contenido", end: false },
   { key: "cv", to: "/cv", end: false },
   { key: "contact", to: "/contacto", end: false }
 ] as const;
@@ -51,32 +51,17 @@ export function Header(): JSX.Element {
     );
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line/80 bg-paper/90 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-line bg-paper/95 shadow-sm backdrop-blur-xl">
       <div className="mx-auto flex max-w-page items-center gap-3 px-4 py-3 sm:px-6">
         <Link to="/" className="font-display text-xl font-semibold tracking-tight text-ink">
           iamjuandiego
         </Link>
         <nav className="ml-auto hidden items-center gap-1 xl:flex" aria-label={labels.home}>
-          {links.map((link) =>
-            link.key === "content" ? (
-              <Link
-                key={link.key}
-                to={link.to}
-                className={cx(
-                  "rounded-full px-3 py-2 text-sm font-medium",
-                  location.pathname === "/" && location.hash === "#contenido"
-                    ? "bg-ink text-paper"
-                    : "text-ink hover:bg-elevated"
-                )}
-              >
-                {labels.content}
-              </Link>
-            ) : (
-              <NavLink key={link.key} to={link.to} end={link.end} className={linkClass}>
-                {labels[link.key]}
-              </NavLink>
-            )
-          )}
+          {links.map((link) => (
+            <NavLink key={link.key} to={link.to} end={link.end} className={linkClass}>
+              {labels[link.key]}
+            </NavLink>
+          ))}
         </nav>
         <div className="ml-auto flex items-center gap-2 xl:ml-3">
           <div className="flex rounded-full border border-line p-0.5" role="group" aria-label={labels.language}>
@@ -125,7 +110,7 @@ export function Header(): JSX.Element {
         </div>
       </div>
       {open ? (
-        <div className="fixed inset-0 z-50 bg-paper xl:hidden" id="menu-movil" role="dialog" aria-modal="true" aria-label={labels.openMenu}>
+        <div className="fixed inset-0 z-50 overflow-y-auto bg-paper text-ink shadow-2xl backdrop-blur-xl xl:hidden" id="menu-movil" role="dialog" aria-modal="true" aria-label={labels.openMenu}>
           <div className="flex items-center justify-between px-4 py-3">
             <p className="font-display text-xl">iamjuandiego</p>
             <button
@@ -145,7 +130,7 @@ export function Header(): JSX.Element {
           </div>
           <nav className="flex flex-col gap-1 px-4" aria-label={labels.home}>
             {links.map((link) => (
-              <Link key={link.key} to={link.to} className="min-h-12 rounded-2xl px-3 py-3 text-lg font-medium text-ink">
+              <Link key={link.key} to={link.to} className="min-h-12 rounded-2xl px-3 py-3 text-lg font-medium text-ink hover:bg-elevated">
                 {labels[link.key]}
               </Link>
             ))}

@@ -27,10 +27,10 @@ export default function BrandProjectPage(): JSX.Element {
 
   return (
     <main className="min-h-screen bg-paper text-ink">
-      <Seo title={`${project.name} · ${t.meta.portfolioTitle}`} description={tx(locale, project.summary)} path={`/portfolio/${project.slug}`} />
+      <Seo title={`${tx(locale, project.name)} · ${t.meta.portfolioTitle}`} description={tx(locale, project.summary)} path={`/portfolio/${project.slug}`} />
       <Header />
       <article className="mx-auto max-w-page px-4 pb-16 pt-28 sm:px-6 sm:pb-24 sm:pt-36">
-        <PageIntro eyebrow={tx(locale, project.category)} title={project.name} text={tx(locale, project.summary)} />
+        <PageIntro eyebrow={tx(locale, project.category)} title={tx(locale, project.name)} text={tx(locale, project.summary)} />
         <div className="mt-10 grid gap-5 md:grid-cols-3">
           <CaseBlock title={t.portfolio.problem} text={tx(locale, project.problem)} />
           <CaseBlock title={t.portfolio.solution} text={tx(locale, project.solution)} />

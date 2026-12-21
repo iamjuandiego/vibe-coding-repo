@@ -37,25 +37,14 @@ export function PhotoFrame({
             className="photo-zoom h-full w-full object-cover"
           />
         ) : (
-          <div className="h-full w-full" role="img" aria-label={alt}>
+          <div className="h-full w-full" role="img" aria-label={t.photos.placeholder}>
             <PhotoArt id={id} />
           </div>
         )}
-        {!slot.src ? (
-          <span className="absolute left-3 top-3 rounded-full bg-elevated/95 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-ink">
-            {t.photos.replace}
-          </span>
-        ) : null}
       </div>
-      {showCaption ? (
+      {showCaption && slot.src ? (
         <figcaption className="mt-2.5 text-sm leading-snug text-muted">
           <span className="text-ink">{tx(locale, slot.caption)}</span>
-          {!slot.src ? (
-            <span className="mt-1 block text-xs">
-              {t.photos.pending} · {t.photos.size} {slot.recommended}
-            </span>
-          ) : null}
-          {!slot.src && slot.references.length > 0 ? <span className="mt-1 block text-xs">{t.photos.notMyVan}</span> : null}
         </figcaption>
       ) : null}
     </figure>
@@ -126,13 +115,22 @@ function VanArt({ threeQuarter, sky }: { threeQuarter: boolean; sky: string }): 
 function PortraitArt(): JSX.Element {
   return (
     <svg viewBox="0 0 640 800" className="photo-zoom h-full w-full" aria-hidden="true">
-      <rect width="640" height="800" fill="#241c16" />
-      <circle cx="320" cy="300" r="210" fill="#c26220" opacity="0.28" />
-      <rect x="150" y="250" width="340" height="420" rx="170" fill="#3a3128" />
-      <rect x="70" y="620" width="500" height="16" fill="#e7d7c2" opacity="0.35" />
-      <text x="320" y="430" textAnchor="middle" fill="#f6f1e8" fontFamily="Fraunces, Georgia, serif" fontSize="92">
-        jd
-      </text>
+      <defs>
+        <linearGradient id="portrait-background" x1="0" y1="0" x2="1" y2="1">
+          <stop stopColor="#e9c29a" />
+          <stop offset="1" stopColor="#8c5836" />
+        </linearGradient>
+        <linearGradient id="portrait-shape" x1="0" y1="0" x2="0" y2="1">
+          <stop stopColor="#52483f" />
+          <stop offset="1" stopColor="#292621" />
+        </linearGradient>
+      </defs>
+      <rect width="640" height="800" fill="url(#portrait-background)" />
+      <circle cx="510" cy="150" r="170" fill="#fff6ea" opacity=".3" />
+      <path d="M75 800c18-170 99-259 245-259s227 89 245 259H75Z" fill="url(#portrait-shape)" />
+      <ellipse cx="320" cy="344" rx="126" ry="155" fill="#b88765" />
+      <path d="M193 340c-14-123 29-205 131-205 108 0 151 81 126 210-28-18-43-47-51-85-59 31-123 39-205 32Z" fill="#342b25" />
+      <path d="M220 479c32 35 65 52 100 52s68-17 100-52v63c-27 40-60 61-100 61s-73-21-100-61v-63Z" fill="#a87858" />
     </svg>
   );
 }
