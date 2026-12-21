@@ -1,29 +1,32 @@
-import { useMemo, useState } from "react";
+import { useEffect, useState } from "react";
+import { useLocale } from "../context/LocaleContext";
 
 interface TerminalCommandResult {
   command: string;
   output: string;
 }
 
-const commandMap: Record<string, string> = {
-  help: "Available commands: contact, email, linkedin, instagram, book, clear",
-  contact: "iamjuandiego: open to backend engineering conversations and team-focused opportunities.",
-  email: "Email: hello@iamjuandiego.dev",
-  linkedin: "LinkedIn: https://linkedin.com/in/iamjuandiego",
-  instagram: "Instagram: https://instagram.com/iamjuandiego",
-  book: "Book: https://leanpub.com/comoserprogramador"
-};
-
 export function useTerminalCommands(): {
   history: TerminalCommandResult[];
   run: (value: string) => void;
   reset: () => void;
 } {
+  const { t } = useLocale();
+  const commandMap: Record<string, string> = {
+    help: t.terminal.help,
+    contact: t.terminal.contact,
+    email: t.terminal.email,
+    linkedin: t.terminal.linkedin,
+    instagram: t.terminal.instagram,
+    book: t.terminal.book
+  };
   const [history, setHistory] = useState<TerminalCommandResult[]>([
     { command: "help", output: commandMap.help }
   ]);
 
-  const normalizedMap = useMemo(() => commandMap, []);
+  useEffect(() => {
+    setHistory([{ command: "help", output: commandMap.help }]);
+  }, [commandMap.help]);
 
   const run = (value: string): void => {
     const input = value.trim().toLowerCase();
@@ -32,7 +35,7 @@ export function useTerminalCommands(): {
       setHistory([]);
       return;
     }
-    const output = normalizedMap[input] ?? "Unknown command. Try: help";
+    const output = commandMap[input] ?? t.terminal.unknown;
     setHistory((prev) => [...prev, { command: input, output }]);
   };
 

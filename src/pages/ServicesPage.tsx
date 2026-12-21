@@ -32,7 +32,7 @@ export default function ServicesPage(): JSX.Element {
         <section className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {t.service.steps.map((step, index) => (
             <article key={step.title} className="rounded-3xl border border-line bg-elevated p-5">
-              <span className="font-mono text-xs text-accentText">PASO 0{index + 1}</span>
+              <span className="font-mono text-xs text-accentText">{t.nav.home === "Inicio" ? "PASO" : "STEP"} 0{index + 1}</span>
               <h2 className="mt-3 font-display text-xl font-semibold">{step.title}</h2>
               <p className="mt-2 text-sm leading-relaxed text-muted">{step.text}</p>
             </article>

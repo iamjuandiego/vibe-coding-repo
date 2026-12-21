@@ -22,7 +22,7 @@ export default function PortfolioPage(): JSX.Element {
             {projects.filter((project) => project.kind === "brand").map((project) => (
               <article key={project.slug} className="rounded-3xl border border-line bg-elevated p-5 sm:p-7">
                 <p className="text-xs font-semibold uppercase tracking-[0.14em] text-forest">{tx(locale, project.category)}</p>
-                <h3 className="mt-3 font-display text-2xl font-semibold">{project.name}</h3>
+                <h3 className="mt-3 font-display text-2xl font-semibold">{tx(locale, project.name)}</h3>
                 <p className="mt-3 text-sm leading-relaxed text-muted">{tx(locale, project.summary)}</p>
                 <ButtonLink to={`/portfolio/${project.slug}`} variant="secondary">{t.portfolio.viewCase}</ButtonLink>
               </article>
@@ -42,7 +42,7 @@ export default function PortfolioPage(): JSX.Element {
             {projects.filter((project) => project.kind === "technical").map((project) => (
               <article key={project.slug} className="rounded-3xl border border-line p-5 sm:p-7">
                 <p className="text-xs font-semibold uppercase tracking-[0.14em] text-forest">{tx(locale, project.category)}</p>
-                <h3 className="mt-3 font-display text-2xl font-semibold">{project.name}</h3>
+                <h3 className="mt-3 font-display text-2xl font-semibold">{tx(locale, project.name)}</h3>
                 <p className="mt-3 text-sm leading-relaxed text-muted">{tx(locale, project.summary)}</p>
                 <ButtonLink to={`/projects/${project.slug}`} variant="text">{t.portfolio.viewCase}</ButtonLink>
               </article>

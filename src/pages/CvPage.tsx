@@ -7,6 +7,7 @@ import { experience, stackGroups } from "../data/experience";
 import { tx } from "../i18n";
 import { projects } from "../data/portfolio";
 import { site } from "../data/site";
+import ContactTerminal from "../components/ContactTerminal";
 
 export default function CvPage(): JSX.Element {
   const { locale, t } = useLocale();
@@ -61,11 +62,22 @@ export default function CvPage(): JSX.Element {
               </div>
             </div>
             <div className="rounded-3xl border border-line p-5 sm:p-7">
+              <h2 className="font-display text-xl font-semibold">{t.about.valuesTitle}</h2>
+              <div className="mt-4 space-y-4">
+                {t.about.values.map((value) => (
+                  <div key={value.title}>
+                    <h3 className="text-sm font-semibold">{value.title}</h3>
+                    <p className="mt-1 text-sm leading-relaxed text-muted">{value.text}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div className="rounded-3xl border border-line p-5 sm:p-7">
               <h2 className="font-display text-xl font-semibold">{t.cv.projectsTitle}</h2>
               <ul className="mt-4 space-y-2">
                 {projects.filter((project) => project.kind === "technical").map((project) => (
                   <li key={project.slug}>
-                    <ButtonLink to={`/projects/${project.slug}`} variant="text">{project.name}</ButtonLink>
+                    <ButtonLink to={`/projects/${project.slug}`} variant="text">{tx(locale, project.name)}</ButtonLink>
                   </li>
                 ))}
               </ul>
@@ -75,6 +87,11 @@ export default function CvPage(): JSX.Element {
               <a className="mt-4 inline-flex min-h-11 items-center font-semibold text-accentText underline underline-offset-4" href={`mailto:${site.email}`}>
                 {site.email}
               </a>
+            </div>
+            <div className="rounded-3xl border border-line p-5 sm:p-7">
+              <h2 className="font-display text-xl font-semibold">{t.cv.terminalTitle}</h2>
+              <p className="mt-2 text-sm text-muted">{t.cv.terminalNote}</p>
+              <div className="mt-4"><ContactTerminal /></div>
             </div>
           </aside>
         </section>

@@ -55,8 +55,8 @@ export const photoSlots: Record<PhotoId, PhotoSlot> = {
     height: 2000,
     recommended: "1600×2000 px",
     alt: {
-      es: "Marcador de retrato de Juan Diego. Sustituir por una foto real, en blanco y negro o trabajando.",
-      en: "Placeholder for a portrait of Juan Diego. Replace with a real photo, black and white or at work."
+      es: "Retrato de Juan Diego",
+      en: "Portrait of Juan Diego"
     },
     caption: {
       es: "Retrato · foto real pendiente",
@@ -70,8 +70,8 @@ export const photoSlots: Record<PhotoId, PhotoSlot> = {
     height: 1400,
     recommended: "2000×1400 px",
     alt: {
-      es: "Marcador ilustrado, no una foto, de una autocaravana capuchina. Sustituir por el exterior a tres cuartos de la McLouis Tandy 621 M700 capuchina.",
-      en: "Illustrated placeholder, not a photo, of an overcab motorhome. Replace with a three-quarter exterior of the McLouis Tandy 621 M700 overcab."
+      es: "Autocaravana capuchina vista desde tres cuartos",
+      en: "Three-quarter view of an overcab motorhome"
     },
     caption: {
       es: "Exterior tres cuartos · McLouis Tandy 621 M700 capuchina",
@@ -85,8 +85,8 @@ export const photoSlots: Record<PhotoId, PhotoSlot> = {
     height: 1100,
     recommended: "2000×1100 px",
     alt: {
-      es: "Marcador ilustrado del lateral de una capuchina. Sustituir por el lateral completo de la McLouis Tandy 621 M700 capuchina.",
-      en: "Illustrated placeholder of an overcab side view. Replace with the full side of the McLouis Tandy 621 M700 overcab."
+      es: "Lateral de una autocaravana capuchina",
+      en: "Side view of an overcab motorhome"
     },
     caption: {
       es: "Lateral completo · McLouis Tandy 621 M700 capuchina",
@@ -100,8 +100,8 @@ export const photoSlots: Record<PhotoId, PhotoSlot> = {
     height: 1200,
     recommended: "1800×1200 px",
     alt: {
-      es: "Marcador del salón y la cocina. Sustituir por el interior real de la McLouis Tandy 621 M700 capuchina, aunque siga en preparación.",
-      en: "Placeholder of the lounge and kitchen. Replace with the real interior of the McLouis Tandy 621 M700 overcab, even if it is still being prepared."
+      es: "Salón y cocina de una autocaravana",
+      en: "Motorhome lounge and kitchen"
     },
     caption: {
       es: "Salón y cocina · McLouis Tandy 621 M700 capuchina",
@@ -115,8 +115,8 @@ export const photoSlots: Record<PhotoId, PhotoSlot> = {
     height: 1200,
     recommended: "1600×1200 px",
     alt: {
-      es: "Marcador de la cama capuchina. Sustituir por una foto real de la cama de la McLouis Tandy 621 M700.",
-      en: "Placeholder of the overcab bed. Replace with a real photo of the bed in the McLouis Tandy 621 M700."
+      es: "Cama capuchina",
+      en: "Overcab bed"
     },
     caption: {
       es: "Cama capuchina · McLouis Tandy 621 M700",
@@ -130,8 +130,8 @@ export const photoSlots: Record<PhotoId, PhotoSlot> = {
     height: 1200,
     recommended: "1600×1200 px",
     alt: {
-      es: "Marcador del garaje o almacenamiento trasero. Sustituir por una foto real de la McLouis Tandy 621 M700 capuchina.",
-      en: "Placeholder of the rear garage or storage. Replace with a real photo of the McLouis Tandy 621 M700 overcab."
+      es: "Compartimento de almacenamiento de una autocaravana",
+      en: "Motorhome storage compartment"
     },
     caption: {
       es: "Garaje y almacenamiento · McLouis Tandy 621 M700 capuchina",
@@ -145,8 +145,8 @@ export const photoSlots: Record<PhotoId, PhotoSlot> = {
     height: 1200,
     recommended: "1600×1200 px",
     alt: {
-      es: "Marcador de la cabina. Sustituir por un detalle real de la cabina de la McLouis Tandy 621 M700 capuchina.",
-      en: "Cabin placeholder. Replace with a real cabin detail of the McLouis Tandy 621 M700 overcab."
+      es: "Cabina de una autocaravana",
+      en: "Motorhome cab"
     },
     caption: {
       es: "Cabina · McLouis Tandy 621 M700 capuchina",
@@ -160,8 +160,8 @@ export const photoSlots: Record<PhotoId, PhotoSlot> = {
     height: 1200,
     recommended: "1800×1200 px",
     alt: {
-      es: "Marcador de Juan Diego trabajando con el portátil. Sustituir por una foto real, sin que aparezca su hijo.",
-      en: "Placeholder of Juan Diego working on a laptop. Replace with a real photo, without his son in frame."
+      es: "Persona trabajando con un ordenador portátil",
+      en: "Person working on a laptop"
     },
     caption: {
       es: "Trabajando con el portátil · foto real pendiente",
@@ -175,8 +175,8 @@ export const photoSlots: Record<PhotoId, PhotoSlot> = {
     height: 1200,
     recommended: "1800×1200 px",
     alt: {
-      es: "Marcador de paisaje de Málaga o naturaleza. Sustituir por una foto real de un lugar que represente los viajes.",
-      en: "Placeholder of Málaga or a natural landscape. Replace with a real photo of a place that stands in for the trips."
+      es: "Paisaje de Málaga y naturaleza",
+      en: "Málaga landscape and nature"
     },
     caption: {
       es: "Málaga y naturaleza · foto real pendiente",
@@ -190,8 +190,8 @@ export const photoSlots: Record<PhotoId, PhotoSlot> = {
     height: 1200,
     recommended: "1800×1200 px",
     alt: {
-      es: "Marcador del SPICY Podcast. Sustituir por una foto real donde se reconozca a Juan Diego y a Willyrex.",
-      en: "Placeholder for SPICY Podcast. Replace with a real photo where Juan Diego and Willyrex are recognizable."
+      es: "Estudio de grabación de un podcast",
+      en: "Podcast recording studio"
     },
     caption: {
       es: "SPICY Podcast · foto con Willyrex pendiente",
@@ -205,8 +205,8 @@ export const photoSlots: Record<PhotoId, PhotoSlot> = {
     height: 1200,
     recommended: "1800×1200 px",
     alt: {
-      es: "Marcador del setup técnico. Sustituir por una foto real del escritorio o del equipo de trabajo.",
-      en: "Placeholder of the tech setup. Replace with a real photo of the desk or work kit."
+      es: "Escritorio con equipo de trabajo",
+      en: "Workspace with a computer"
     },
     caption: {
       es: "Setup tech · foto real pendiente",

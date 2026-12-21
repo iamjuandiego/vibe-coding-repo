@@ -16,7 +16,7 @@ export default function CaravanPage(): JSX.Element {
       <div className="mx-auto max-w-page px-4 pb-16 pt-28 sm:px-6 sm:pb-24 sm:pt-36">
         <PageIntro eyebrow={t.caravan.eyebrow} title={t.caravan.title} text={t.caravan.model} />
         <div className="mt-10 grid gap-8 lg:grid-cols-[.9fr_1.1fr]">
-          <PhotoFrame id="vanThreeQuarter" priority showCaption />
+          <PhotoFrame id="vanThreeQuarter" priority showCaption={false} />
           <div className="self-center">
             <p className="text-base leading-relaxed text-muted">{t.caravan.text}</p>
             <p className="mt-5 border-l-2 border-accent pl-4 text-sm leading-relaxed text-ink">{t.caravan.goal}</p>
@@ -38,17 +38,19 @@ export default function CaravanPage(): JSX.Element {
 
         <section className="mt-12">
           <h2 className="font-display text-2xl font-semibold">{t.caravan.galleryTitle}</h2>
-          <p className="mt-3 max-w-3xl text-sm leading-relaxed text-muted">{t.caravan.referenceNote}</p>
           <div className="mt-6 grid gap-5 sm:grid-cols-2">
-            <PhotoFrame id="vanSide" />
-            <PhotoFrame id="vanInterior" />
-            <PhotoFrame id="vanBed" />
-            <PhotoFrame id="vanCabin" />
+            <PhotoFrame id="vanSide" showCaption={false} />
+            <PhotoFrame id="vanInterior" showCaption={false} />
+            <PhotoFrame id="vanBed" showCaption={false} />
+            <PhotoFrame id="vanCabin" showCaption={false} />
           </div>
         </section>
 
         <p className="mt-8 max-w-3xl text-sm leading-relaxed text-muted">{t.caravan.specNote}</p>
-        <ButtonLink to="https://instagram.com/iamjuandiego" variant="secondary">{t.caravan.cta}</ButtonLink>
+        <div className="mt-8 flex flex-wrap gap-3">
+          <ButtonLink to="https://instagram.com/iamjuandiego" variant="secondary">{t.caravan.cta}</ButtonLink>
+          <ButtonLink to="/colaboremos" variant="text">{t.nav.collaborate}</ButtonLink>
+        </div>
       </div>
       <Footer />
     </main>

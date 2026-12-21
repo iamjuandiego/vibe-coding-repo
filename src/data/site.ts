@@ -11,7 +11,7 @@ export const site = {
   instagramHandle: "@iamjuandiego",
   linkedin: "https://linkedin.com/in/iamjuandiego",
   bookUrl: "https://leanpub.com/comoserprogramador",
-  bookTitle: "Como ser Programador",
+  bookTitle: "Cómo ser Programador",
   email: "hola@iamjuandiego.com",
   priceFrom: "",
   leadTime: "",

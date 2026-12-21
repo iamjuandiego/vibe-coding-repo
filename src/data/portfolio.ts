@@ -10,7 +10,7 @@ export interface Project {
   kind: "brand" | "technical";
   photo: PhotoId;
   category: Localized;
-  name: string;
+  name: Localized;
   summary: Localized;
   problem: Localized;
   solution: Localized;
@@ -32,7 +32,7 @@ export const projects: Project[] = [
     kind: "brand",
     photo: "portrait",
     category: { es: "Marca personal", en: "Personal brand" },
-    name: "iamjuandiego.com",
+    name: { es: "iamjuandiego.com", en: "iamjuandiego.com" },
     summary: {
       es: "Marca personal bilingüe, con modo claro y noche, portfolio y captación.",
       en: "Bilingual personal brand, with light and dark mode, portfolio and a way to get in touch."
@@ -66,7 +66,7 @@ export const projects: Project[] = [
     kind: "technical",
     photo: "systems",
     category: { es: "Backend bancario", en: "Banking backend" },
-    name: "Repositorio de transacciones",
+    name: { es: "Repositorio de transacciones", en: "Transaction repository" },
     summary: {
       es: "Servicio de repositorio dentro de la descomposición de un monolito de movimientos.",
       en: "Repository service inside the decomposition of a transaction monolith."
@@ -120,7 +120,7 @@ export const projects: Project[] = [
     kind: "technical",
     photo: "systems",
     category: { es: "Backend bancario", en: "Banking backend" },
-    name: "Consulta de transacciones",
+    name: { es: "Consulta de transacciones", en: "Transaction query service" },
     summary: {
       es: "Servicio de lectura, separado de la escritura, para listar movimientos.",
       en: "A read service, separated from writes, for listing transactions."
@@ -170,7 +170,7 @@ export const projects: Project[] = [
     kind: "technical",
     photo: "systems",
     category: { es: "Integración", en: "Integration" },
-    name: "Plataforma de integración",
+    name: { es: "Plataforma de integración", en: "Integration platform" },
     summary: {
       es: "Integración aguas arriba usada por consumidores internos y externos.",
       en: "Upstream integration used by internal and external consumers."
@@ -220,7 +220,7 @@ export const projects: Project[] = [
     kind: "technical",
     photo: "systems",
     category: { es: "Fiabilidad", en: "Reliability" },
-    name: "Plataforma DevOps y microservicios",
+    name: { es: "Plataforma DevOps y microservicios", en: "DevOps and microservices platform" },
     summary: {
       es: "Mantenimiento y fiabilidad de aproximadamente diez microservicios de producción.",
       en: "Maintenance and reliability for about ten production microservices."
@@ -270,7 +270,7 @@ export const projects: Project[] = [
     kind: "technical",
     photo: "systems",
     category: { es: "Pagos", en: "Payments" },
-    name: "Mensajería Swift",
+    name: { es: "Mensajería Swift", en: "Swift messaging" },
     summary: {
       es: "Apoyo a mensajería Java en una etapa inicial del backend bancario.",
       en: "Support for Java messaging in an early stage of the banking backend."

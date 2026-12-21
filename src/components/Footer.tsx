@@ -20,37 +20,36 @@ export function Footer({ withHomeLink = false }: FooterProps): JSX.Element {
           <p className="mt-3 max-w-md text-sm leading-relaxed text-muted">{t.footer.bio}</p>
           <p className="mt-4 text-sm text-forest">{t.footer.note}</p>
         </div>
-        <div className="flex flex-col gap-2 text-sm">
-          <a className="min-h-11 font-medium underline decoration-line underline-offset-4" href={site.instagram} target="_blank" rel="noreferrer">
-            Instagram · {site.instagramHandle}
-          </a>
-          <a className="min-h-11 font-medium underline decoration-line underline-offset-4" href={site.linkedin} target="_blank" rel="noreferrer">
-            LinkedIn
-          </a>
-          <a className="min-h-11 font-medium underline decoration-line underline-offset-4" href={site.bookUrl} target="_blank" rel="noreferrer">
-            {t.footer.book}: {site.bookTitle}
-          </a>
-          {isMarker(site.email) ? (
-            <p className="min-h-11">
-              <Marker value={site.email} />
-            </p>
-          ) : (
-            <a className="min-h-11 font-medium underline decoration-line underline-offset-4" href={`mailto:${site.email}`}>
-              {site.email}
+        <div className="grid gap-6 text-sm sm:grid-cols-2">
+          <nav className="flex flex-col gap-1" aria-label={t.footer.navigation}>
+            {([
+              ["/", t.nav.home],
+              ["/caravana", t.nav.caravan],
+              ["/colaboremos", t.nav.collaborate],
+              ["/servicios", t.nav.services],
+              ["/portfolio", t.nav.portfolio],
+              ["/cv", t.nav.cv],
+              ["/contacto", t.nav.contact]
+            ] as const).map(([to, label]) => (
+              <Link key={to} className="inline-flex min-h-11 items-center font-medium text-ink hover:text-accentText" to={to}>{label}</Link>
+            ))}
+          </nav>
+          <div className="flex flex-col gap-1">
+            {isMarker(site.email) ? <Marker value={site.email} /> : (
+              <a className="inline-flex min-h-11 items-center font-semibold underline decoration-line underline-offset-4" href={`mailto:${site.email}`}>{site.email}</a>
+            )}
+            <a className="inline-flex min-h-11 items-center font-medium underline decoration-line underline-offset-4" href={site.instagram} target="_blank" rel="noreferrer">
+              Instagram · {site.instagramHandle}
             </a>
-          )}
-          <div className="mt-3 flex gap-4">
-            {withHomeLink ? (
-              <Link className="underline decoration-line underline-offset-4" to="/">
-                {t.notFound.cta}
-              </Link>
-            ) : null}
-            <Link className="underline decoration-line underline-offset-4" to="/privacidad">
-              {t.footer.privacy}
-            </Link>
-            <Link className="underline decoration-line underline-offset-4" to="/aviso-legal">
-              {t.footer.legal}
-            </Link>
+            <a className="inline-flex min-h-11 items-center font-medium underline decoration-line underline-offset-4" href={site.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
+            <a className="inline-flex min-h-11 items-center font-medium underline decoration-line underline-offset-4" href={site.bookUrl} target="_blank" rel="noreferrer">
+              {t.footer.book}: {site.bookTitle}
+            </a>
+            <div className="mt-2 flex flex-wrap gap-4 border-t border-line pt-3">
+              {withHomeLink ? <Link to="/" className="min-h-11 inline-flex items-center">{t.notFound.cta}</Link> : null}
+              <Link className="min-h-11 inline-flex items-center underline decoration-line underline-offset-4" to="/privacidad">{t.footer.privacy}</Link>
+              <Link className="min-h-11 inline-flex items-center underline decoration-line underline-offset-4" to="/aviso-legal">{t.footer.legal}</Link>
+            </div>
           </div>
         </div>
       </div>
