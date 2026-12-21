@@ -87,6 +87,9 @@ export default function CvPage(): JSX.Element {
               <a className="mt-4 inline-flex min-h-11 items-center font-semibold text-accentText underline underline-offset-4" href={`mailto:${site.email}`}>
                 {site.email}
               </a>
+              <a className="inline-flex min-h-11 items-center font-semibold text-accentText underline underline-offset-4" href={site.linkedin} target="_blank" rel="noreferrer">
+                LinkedIn
+              </a>
             </div>
             <div className="rounded-3xl border border-line p-5 sm:p-7">
               <h2 className="font-display text-xl font-semibold">{t.cv.terminalTitle}</h2>

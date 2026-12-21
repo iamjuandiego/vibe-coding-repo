@@ -14,14 +14,14 @@ export function Footer({ withHomeLink = false }: FooterProps): JSX.Element {
 
   return (
     <footer className="border-t border-line">
-      <div className="mx-auto grid max-w-page gap-8 px-4 py-12 sm:px-6 md:grid-cols-[1.4fr_1fr]">
+      <div className="mx-auto grid max-w-page gap-4 px-4 py-6 sm:gap-6 sm:px-6 sm:py-10 md:grid-cols-[1.4fr_1fr]">
         <div>
           <p className="font-display text-2xl font-semibold">iamjuandiego</p>
-          <p className="mt-3 max-w-md text-sm leading-relaxed text-muted">{t.footer.bio}</p>
-          <p className="mt-4 text-sm text-forest">{t.footer.note}</p>
+          <p className="mt-3 hidden max-w-md text-sm leading-relaxed text-muted sm:block">{t.footer.bio}</p>
+          <p className="mt-2 text-xs text-forest sm:mt-4 sm:text-sm">{t.footer.note}</p>
         </div>
-        <div className="grid gap-6 text-sm sm:grid-cols-2">
-          <nav className="flex flex-col gap-1" aria-label={t.footer.navigation}>
+        <div className="grid grid-cols-2 gap-4 text-sm sm:gap-6">
+          <nav className="grid grid-cols-2 content-start gap-1" aria-label={t.footer.navigation}>
             {([
               ["/", t.nav.home],
               ["/caravana", t.nav.caravan],
@@ -53,7 +53,7 @@ export function Footer({ withHomeLink = false }: FooterProps): JSX.Element {
           </div>
         </div>
       </div>
-      <p className="border-t border-line px-4 py-4 text-center text-xs text-muted sm:px-6">
+      <p className="border-t border-line px-4 py-3 text-center text-xs text-muted sm:px-6 sm:py-4">
         © {year} iamjuandiego. {t.footer.rights}
       </p>
     </footer>

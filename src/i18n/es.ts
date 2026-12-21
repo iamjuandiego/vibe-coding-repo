@@ -172,9 +172,6 @@ export const es = {
     snippet: "Forma del código",
     snippetNote: "Fragmento ilustrativo. No es código de producción ni contiene datos reales.",
     viewCase: "Ver el caso",
-    nextTitle: "Espacio para el próximo proyecto",
-    nextText: "Aquí irá un caso de cliente cuando exista. No relleno este hueco con un nombre inventado.",
-    nextCta: "Encargar una web",
     back: "Volver al portfolio"
   },
   caravan: {
@@ -319,7 +316,7 @@ export const es = {
       "Información sobre los datos que se recogen cuando envías el formulario de contacto.",
     controllerTitle: "Responsable",
     controllerBody: "La web la publica Juan Diego, bajo la marca iamjuandiego.",
-    dataTitle: "Datos que recoges si escribes",
+    dataTitle: "Datos que recibo cuando me escribes",
     dataBody: "Nombre, email, tipo de proyecto y el mensaje. No pido datos de menores y no hay una cuenta de usuario.",
     purposeTitle: "Para qué",
     purposeBody: "Responder a la consulta y, si encaja, preparar una propuesta. No envío newsletters con estos datos.",
@@ -329,7 +326,7 @@ export const es = {
     retentionBody: "El tiempo necesario para gestionar la conversación y las obligaciones asociadas.",
     recipientsTitle: "Destinatarios",
     recipientsBody:
-      "El proveedor del formulario cuando se conecte y el servicio de alojamiento de esta web. No vendo los datos.",
+      "El formulario abre tu aplicación de correo con el mensaje dirigido a hola@iamjuandiego.com. La web no almacena ni envía el formulario por sí sola; el envío depende de que confirmes el envío en tu aplicación. Tu proveedor de correo tratará esos datos.",
     rightsTitle: "Derechos",
     rightsBody:
       "Puedes pedir acceso, rectificación, supresión, oposición y limitación, y reclamar ante la Agencia Española de Protección de Datos. Escríbeme al email de contacto.",

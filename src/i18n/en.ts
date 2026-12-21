@@ -167,9 +167,6 @@ export const en: Copy = {
     snippet: "The shape of the code",
     snippetNote: "An illustrative fragment. It is not production code and it contains no real data.",
     viewCase: "View the case",
-    nextTitle: "Room for the next project",
-    nextText: "A client case will go here when one exists. I won’t fill the gap with a made-up name.",
-    nextCta: "Commission a website",
     back: "Back to the portfolio"
   },
   caravan: {
@@ -315,7 +312,7 @@ export const en: Copy = {
     intro: "Information about the details collected when you send the contact form.",
     controllerTitle: "Controller",
     controllerBody: "This site is published by Juan Diego, under the brand iamjuandiego.",
-    dataTitle: "What you send if you write",
+    dataTitle: "What I receive if you contact me",
     dataBody: "Name, email, project type and the message. I don’t ask for children’s data and there is no user account.",
     purposeTitle: "Why",
     purposeBody: "To reply to the enquiry and, if it fits, prepare a proposal. I don’t use these details for a newsletter.",
@@ -324,7 +321,8 @@ export const en: Copy = {
     retentionTitle: "Retention",
     retentionBody: "As long as needed to handle the conversation and any related obligations.",
     recipientsTitle: "Recipients",
-    recipientsBody: "The form provider when connected and this website’s hosting provider. I don’t sell the data.",
+    recipientsBody:
+      "The form opens your email app with the message addressed to hola@iamjuandiego.com. The website itself does not store or send the submission; delivery depends on confirming the send in your app. Your email provider processes the data.",
     rightsTitle: "Rights",
     rightsBody:
       "You can ask for access, correction, deletion, objection and restriction, and you can complain to the Spanish Data Protection Agency. Write to the contact email.",
